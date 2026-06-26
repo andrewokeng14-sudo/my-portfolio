@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Services | Portfolio.OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=Libre+Caslon+Text:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#e4e2e2",
+                      "secondary-container": "#e0dfde",
+                      "background": "#fbf9f8",
+                      "secondary-fixed": "#e3e2e0",
+                      "secondary": "#5e5e5d",
+                      "inverse-surface": "#303031",
+                      "secondary-fixed-dim": "#c7c6c5",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#dbdad9",
+                      "tertiary-fixed-dim": "#ffb4a4",
+                      "on-primary-fixed-variant": "#474646",
+                      "on-tertiary-fixed": "#3d0600",
+                      "error": "#ba1a1a",
+                      "primary": "#000000",
+                      "inverse-primary": "#c8c6c5",
+                      "surface-tint": "#5f5e5e",
+                      "on-error-container": "#93000a",
+                      "outline-variant": "#c4c7c7",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#f2f0f0",
+                      "surface-bright": "#fbf9f8",
+                      "on-surface": "#1b1c1c",
+                      "on-primary-container": "#858383",
+                      "on-error": "#ffffff",
+                      "surface-container": "#efeded",
+                      "on-secondary-fixed-variant": "#464746",
+                      "on-secondary-fixed": "#1a1c1b",
+                      "outline": "#747878",
+                      "on-tertiary-container": "#ec4a27",
+                      "on-primary-fixed": "#1c1b1b",
+                      "tertiary-fixed": "#ffdad3",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-low": "#f5f3f3",
+                      "tertiary": "#000000",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "on-background": "#1b1c1c",
+                      "on-surface-variant": "#444748",
+                      "on-secondary": "#ffffff",
+                      "tertiary-container": "#3d0600",
+                      "surface-container-high": "#e9e8e7",
+                      "on-secondary-container": "#626361",
+                      "primary-fixed": "#e5e2e1",
+                      "surface-container-highest": "#e4e2e2",
+                      "primary-container": "#1c1b1b",
+                      "on-tertiary-fixed-variant": "#8c1800",
+                      "surface": "#fbf9f8",
+                      "error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "32px",
+                      "container-max": "1280px",
+                      "section-gap": "120px",
+                      "margin-mobile": "24px",
+                      "unit": "8px",
+                      "margin-desktop": "64px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Libre Caslon Text"],
+                      "display-lg": ["Libre Caslon Text"],
+                      "headline-lg-mobile": ["Libre Caslon Text"],
+                      "label-md": ["Hanken Grotesk"],
+                      "label-sm": ["Hanken Grotesk"],
+                      "headline-md": ["Libre Caslon Text"],
+                      "body-md": ["Hanken Grotesk"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "display-lg-mobile": ["Libre Caslon Text"]
+              },
+              "fontSize": {
+                      "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "400"}],
+                      "display-lg": ["80px", {"lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                      "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                      "display-lg-mobile": ["48px", {"lineHeight": "54px", "letterSpacing": "-0.01em", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .canvas-grain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.02;
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+        }
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 10px 30px -10px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-tertiary-fixed selection:text-on-tertiary-fixed">
+<div class="canvas-grain"></div>
+<!-- Header Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 h-20">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-full">
+<navbrand class="font-headline-md text-headline-md tracking-tighter text-primary">Andrew</navbrand>
+<nav class="hidden md:flex items-center gap-10">
+    <a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="service.html">Services</a>
+<a href="projects.html">Projects</a>
+<a href="contact.html">Contact</a>
+<a href="upcoming.html">Upcoming</a>
+</nav>
+<a href="contact.html">
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded hover:opacity-80 transition-opacity font-label-md text-label-md active:scale-95 transition-transform duration-150">
+                Hire Me
+            </button>
+            </a>
+</div>
+</header>
+<main class="pt-32">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-end">
+<div class="md:col-span-8">
+<span class="font-label-md text-label-md uppercase tracking-widest text-secondary mb-4 block">Specialized Capabilities</span>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-8 max-w-4xl">
+                        Architecting digital ecosystems for <span class="italic font-serif">enterprise efficiency.</span>
+</h1>
+</div>
+<div class="md:col-span-4 pb-2">
+<p class="font-body-lg text-body-lg text-secondary leading-relaxed border-l-2 border-outline-variant pl-6">
+                        Bridging the gap between high-level full-stack engineering and deep Microsoft ecosystem automation.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Core Engineering Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-section-gap">
+<div class="flex items-center gap-4 mb-12">
+<h2 class="font-headline-md text-headline-md text-primary">Core Engineering</h2>
+<div class="h-px flex-grow bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Service Card 1 -->
+<div class="bg-surface-container-lowest p-8 border border-outline-variant/20 hover-lift group">
+<div class="mb-12 flex justify-between items-start">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="layers">layers</span>
+<span class="font-label-sm text-label-sm text-secondary-container bg-primary text-on-primary px-2 py-1">FULL-STACK</span>
+</div>
+<h3 class="font-headline-md text-2xl text-primary mb-4">Scalable Web Architecture</h3>
+<p class="font-body-md text-secondary mb-8">Building robust, type-safe applications using React, Node.js, and modern architectural patterns that scale with your users.</p>
+<ul class="space-y-3 font-label-md text-label-md text-primary">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-variant"></span> Distributed Systems</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-variant"></span> Microservices Design</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-variant"></span> Performance Auditing</li>
+</ul>
+</div>
+<!-- Service Card 2 -->
+<div class="bg-surface-container-lowest p-8 border border-outline-variant/20 hover-lift group">
+<div class="mb-12 flex justify-between items-start">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="cloud_done">cloud_done</span>
+<span class="font-label-sm text-label-sm text-secondary-container bg-primary text-on-primary px-2 py-1">CLOUD</span>
+</div>
+<h3 class="font-headline-md text-2xl text-primary mb-4">Cloud Infrastructure</h3>
+<p class="font-body-md text-secondary mb-8">Leveraging Azure and AWS to create resilient, secure, and cost-effective cloud environments for enterprise needs.</p>
+<ul class="space-y-3 font-label-md text-label-md text-primary">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-variant"></span> Serverless Computing</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-variant"></span> CI/CD Pipelines</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-variant"></span> Infrastructure as Code</li>
+</ul>
+</div>
+<!-- Service Card 3 -->
+<div class="bg-surface-container-lowest p-8 border border-outline-variant/20 hover-lift group">
+<div class="mb-12 flex justify-between items-start">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="api">api</span>
+<span class="font-label-sm text-label-sm text-secondary-container bg-primary text-on-primary px-2 py-1">INTEGRATION</span>
+</div>
+<h3 class="font-headline-md text-2xl text-primary mb-4">Strategic API Design</h3>
+<p class="font-body-md text-secondary mb-8">Crafting intuitive, well-documented RESTful and GraphQL APIs that serve as the backbone for cross-platform data flow.</p>
+<ul class="space-y-3 font-label-md text-label-md text-primary">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-variant"></span> OpenAPI Standards</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-variant"></span> Legacy Bridge Systems</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-variant"></span> Security Auth Protocols</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Enterprise Automation Section (Bento Grid) -->
+<section class="bg-surface-container-low py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+<div class="max-w-2xl">
+<span class="font-label-md text-label-md uppercase tracking-widest text-secondary mb-4 block">Ecosystem Efficiency</span>
+<h2 class="font-headline-md text-headline-md text-primary">Enterprise Automation &amp; MS Suite</h2>
+</div>
+<div class="flex gap-4">
+<div class="px-4 py-2 bg-secondary-fixed text-primary font-label-md text-label-md rounded">VBA Expert</div>
+<div class="px-4 py-2 bg-secondary-fixed text-primary font-label-md text-label-md rounded">Power BI Guru</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
+<!-- Power BI Feature -->
+<div class="md:col-span-2 md:row-span-2 bg-white p-10 flex flex-col justify-between border border-outline-variant/30 group relative overflow-hidden">
+<div class="absolute -right-20 -bottom-20 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-[300px]" data-icon="monitoring">monitoring</span>
+</div>
+<div>
+<h3 class="font-headline-md text-3xl mb-6">Advanced Business Intelligence</h3>
+<p class="font-body-md text-secondary max-w-md leading-relaxed">
+                                Transform fragmented spreadsheets into dynamic, real-time Power BI dashboards. I build custom DAX measures and automated ETL processes that turn raw data into strategic decision-making assets.
+                            </p>
+</div>
+<div class="flex flex-wrap gap-2 mt-8">
+<span class="font-label-sm text-label-sm px-3 py-1 bg-surface-container rounded">DAX</span>
+<span class="font-label-sm text-label-sm px-3 py-1 bg-surface-container rounded">Data Modeling</span>
+<span class="font-label-sm text-label-sm px-3 py-1 bg-surface-container rounded">Power Query</span>
+</div>
+</div>
+<!-- VBA Feature -->
+<div class="md:col-span-2 bg-white p-8 border border-outline-variant/30 flex items-start gap-6">
+<div class="w-14 h-14 shrink-0 bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="terminal">terminal</span>
+</div>
+<div>
+<h3 class="font-headline-md text-xl mb-2">Legacy VBA Modernization</h3>
+<p class="font-body-md text-secondary">Automating complex Excel workflows and legacy Access databases through sophisticated VBA scripting and modern UI integration.</p>
+</div>
+</div>
+<!-- SharePoint Feature -->
+<div class="md:col-span-2 bg-white p-8 border border-outline-variant/30 flex items-start gap-6">
+<div class="w-14 h-14 shrink-0 bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="hub">hub</span>
+</div>
+<div>
+<h3 class="font-headline-md text-xl mb-2">SharePoint Ecosystems</h3>
+<p class="font-body-md text-secondary">Developing custom SharePoint solutions and Power Automate flows that connect your team's tools into a cohesive collaborative environment.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How I Work Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+<div class="text-center mb-20">
+<h2 class="font-headline-md text-headline-md text-primary mb-4">The Methodology</h2>
+<p class="font-body-lg text-secondary max-w-2xl mx-auto">A rigorous, four-stage process designed to ensure technical excellence and business alignment.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter relative">
+<!-- Connector Line -->
+<div class="hidden md:block absolute top-8 left-0 w-full h-[1px] bg-outline-variant/50 -z-10"></div>
+<!-- Step 1 -->
+<div class="flex flex-col items-center md:items-start text-center md:text-left">
+<div class="w-16 h-16 bg-surface-container-lowest border border-outline-variant rounded-full flex items-center justify-center mb-8 bg-white">
+<span class="font-headline-md text-xl">01</span>
+</div>
+<h4 class="font-label-md text-label-md uppercase mb-4 text-primary">Discovery</h4>
+<p class="font-body-md text-secondary">Deep audit of existing infrastructure, pain points, and long-term business objectives.</p>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center md:items-start text-center md:text-left">
+<div class="w-16 h-16 bg-surface-container-lowest border border-outline-variant rounded-full flex items-center justify-center mb-8 bg-white">
+<span class="font-headline-md text-xl">02</span>
+</div>
+<h4 class="font-label-md text-label-md uppercase mb-4 text-primary">Prototyping</h4>
+<p class="font-body-md text-secondary">Rapid iterative design and proof-of-concept modeling to validate architectural decisions.</p>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center md:items-start text-center md:text-left">
+<div class="w-16 h-16 bg-surface-container-lowest border border-outline-variant rounded-full flex items-center justify-center mb-8 bg-white">
+<span class="font-headline-md text-xl">03</span>
+</div>
+<h4 class="font-label-md text-label-md uppercase mb-4 text-primary">Execution</h4>
+<p class="font-body-md text-secondary">High-fidelity development using clean code principles and extensive automated testing.</p>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col items-center md:items-start text-center md:text-left">
+<div class="w-16 h-16 bg-surface-container-lowest border border-outline-variant rounded-full flex items-center justify-center mb-8 bg-white">
+<span class="font-headline-md text-xl">04</span>
+</div>
+<h4 class="font-label-md text-label-md uppercase mb-4 text-primary">Deployment</h4>
+<p class="font-body-md text-secondary">Seamless transition to live environments with documentation and staff training.</p>
+</div>
+</div>
+</section>
+<!-- CTA / Tiers Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-section-gap">
+<div class="bg-primary text-on-primary p-12 md:p-24 rounded-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+
+</div>
+<div class="relative z-10 max-w-2xl">
+<h2 class="font-headline-lg text-headline-lg mb-8">Ready to automate your enterprise?</h2>
+<p class="font-body-lg text-secondary-container mb-12">I am currently accepting limited high-impact projects. Let's discuss how we can streamline your operations.</p>
+<div class="flex flex-col sm:flex-row gap-6">
+<a href="contact.html">
+<button class="bg-white text-primary px-8 py-4 rounded font-label-md text-label-md hover:bg-surface-container transition-colors uppercase tracking-widest">
+                           Book a Consultation
+                        </button>
+                        </a>
+                        <a href="projects.html" class="text-inherit no-underline">
+<button class="border border-white/30 text-white px-8 py-4 rounded font-label-md text-label-md hover:bg-white/10 transition-colors uppercase tracking-widest">
+                            View More 
+                        </button>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low border-t border-outline-variant" style="background-color: #5e5c5c;">
+<div class="max-w-container-max mx-auto px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="mb-12" style="background-color: darkgray;">
+<h1 class="font-display-lg text-headline-md align-center text-primary">Interest</h1>
+<p class="font-body-md text-body-md text-secondary">Building innovative solutions that bridge the gap</p>
+</div>
+<div class="mb-12" style="background-color: darkgray;" >
+    <h1 class="font-display-lg text-headline-md align-center text-primary">Address</h1>  
+     <address class="font-body-md text-body-md text-secondary">Am located in the heart of the Lira city,<br>Uganda.</address>
+</div>
+<div class="mb-12" style="background-color: darkgray;" >
+<h1 class="font-display-lg text-headline-md align-center text-primary">Contact</h1>
+<Ul>
+    <li class="font-body-md text-body-md text-secondary">Email: andrewokeng14@gmail.com</li>
+    <li class="font-body-md text-body-md text-secondary">Phone: +256 792 328 170</li>
+</Ul>
+</div>
+</div>
+</footer>
+<script>
+        // Simple intersection observer for reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-8');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

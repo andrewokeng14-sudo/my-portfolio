@@ -1,0 +1,334 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Contact | Portfolio.OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#c4c7c7",
+                      "surface-bright": "#fbf9f8",
+                      "on-secondary-container": "#626361",
+                      "on-secondary-fixed": "#1a1c1b",
+                      "on-background": "#1b1c1c",
+                      "surface-variant": "#e4e2e2",
+                      "secondary-container": "#e0dfde",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "tertiary-fixed-dim": "#ffb4a4",
+                      "inverse-primary": "#c8c6c5",
+                      "on-tertiary": "#ffffff",
+                      "primary-container": "#1c1b1b",
+                      "on-error": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-tint": "#5f5e5e",
+                      "surface-container": "#efeded",
+                      "inverse-on-surface": "#f2f0f0",
+                      "surface-dim": "#dbdad9",
+                      "inverse-surface": "#303031",
+                      "secondary": "#5e5e5d",
+                      "surface-container-low": "#f5f3f3",
+                      "on-tertiary-fixed": "#3d0600",
+                      "on-secondary-fixed-variant": "#464746",
+                      "on-primary-fixed": "#1c1b1b",
+                      "on-tertiary-fixed-variant": "#8c1800",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "outline": "#747878",
+                      "tertiary-container": "#3d0600",
+                      "error-container": "#ffdad6",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#e5e2e1",
+                      "tertiary-fixed": "#ffdad3",
+                      "on-primary-container": "#858383",
+                      "on-primary-fixed-variant": "#474646",
+                      "surface": "#fbf9f8",
+                      "tertiary": "#000000",
+                      "surface-container-high": "#e9e8e7",
+                      "secondary-fixed-dim": "#c7c6c5",
+                      "on-surface-variant": "#444748",
+                      "background": "#fbf9f8",
+                      "on-surface": "#1b1c1c",
+                      "primary": "#000000",
+                      "on-tertiary-container": "#ec4a27",
+                      "surface-container-highest": "#e4e2e2",
+                      "secondary-fixed": "#e3e2e0"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-mobile": "24px",
+                      "gutter": "32px",
+                      "unit": "8px",
+                      "margin-desktop": "64px",
+                      "section-gap": "120px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "body-md": ["Hanken Grotesk"],
+                      "label-sm": ["Hanken Grotesk"],
+                      "label-md": ["Hanken Grotesk"],
+                      "headline-lg-mobile": ["Libre Caslon Text"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "headline-md": ["Libre Caslon Text"],
+                      "display-lg": ["Libre Caslon Text"],
+                      "display-lg-mobile": ["Libre Caslon Text"],
+                      "headline-lg": ["Libre Caslon Text"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+                      "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                      "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                      "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "400" }],
+                      "body-lg": ["20px", { "lineHeight": "32px", "fontWeight": "400" }],
+                      "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "400" }],
+                      "display-lg": ["80px", { "lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                      "display-lg-mobile": ["48px", { "lineHeight": "54px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                      "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "400" }]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .form-input-minimal {
+            border: none;
+            border-bottom: 1px solid #c4c7c7;
+            background: transparent;
+            border-radius: 0;
+            padding-left: 0;
+            padding-right: 0;
+            transition: border-color 0.3s ease;
+        }
+        .form-input-minimal:focus {
+            box-shadow: none;
+            border-bottom: 1px solid #000000;
+            outline: none;
+        }
+        .card-shadow {
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        .card-shadow:hover {
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-background font-body-md selection:bg-on-tertiary-container selection:text-white">
+<!-- Top Navigation Bar -->
+<nav class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant">
+<div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center h-20">
+<span class="font-headline-md text-headline-md font-bold text-primary">Andrew</span>
+<div class="hidden md:flex items-center gap-10"><a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="service.html">Services</a>
+<a href="projects.html">Projects</a>
+<a href="contact.html">Contact</a>
+<a href="upcoming.html">Upcoming</a></div>
+<a href="contact.html">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-DEFAULT hover:opacity-80 active:scale-95 transition-all">
+                    Hire Me
+            </button>
+        </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="max-w-container-max mx-auto px-margin-desktop">
+<!-- Hero Header -->
+<section class="mt-section-gap flex flex-col md:flex-row justify-between items-end gap-12">
+<div class="max-w-2xl">
+<div class="flex items-center gap-3 mb-6">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-secondary tracking-widest uppercase">System Status: Accepting Inquiries</span>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-8 italic">Get in Touch</h1>
+<p class="font-body-lg text-body-lg text-secondary">
+                    Looking to initiate a high-performance collaboration or simply have a query regarding the system architecture? Reach out below.
+                </p>
+</div>
+<div class="hidden md:block">
+<div class="text-right border-l-2 border-on-tertiary-container pl-6 py-2">
+<p class="font-label-sm text-label-sm text-secondary">LATENCY</p>
+<p class="font-headline-md text-headline-md font-bold">2ms</p>
+</div>
+</div>
+</section>
+<!-- Bento Layout / Grid Section -->
+<section class="mt-20 grid grid-cols-12 gap-gutter">
+<!-- Contact Form Block -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-10 card-shadow border border-outline-variant/30 rounded-lg">
+<form class="flex flex-col gap-12">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-secondary" for="name">Name</label>
+<input class="form-input-minimal font-body-md text-body-md" id="name" name="name" placeholder="John Doe" required="" type="text">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-secondary" for="email">Email Address</label>
+<input class="form-input-minimal font-body-md text-body-md" id="email" name="email" placeholder="john@example.com" required="" type="email">
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-secondary" for="subject">Subject</label>
+<input class="form-input-minimal font-body-md text-body-md" id="subject" name="subject" placeholder="Project Inquiry: Core Integration" required="" type="text">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-secondary" for="message">Message</label>
+<textarea class="form-input-minimal font-body-md text-body-md resize-none" id="message" name="message" placeholder="Describe your technical requirements..." required="" rows="5"></textarea>
+</div>
+<div class="flex items-center justify-between mt-4">
+<p class="hidden md:block font-label-sm text-label-sm text-on-secondary-container">Encrypted transmission via TLS 1.3</p>
+<button class="w-full md:w-auto bg-primary text-on-primary font-label-md text-label-md px-12 py-4 rounded-DEFAULT hover:bg-on-tertiary-container transition-all flex items-center justify-center gap-3" type="submit">
+                            Initiate Transfer
+                            <span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Sidebar Block -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-8">
+<!-- Location Card -->
+<div class="bg-surface-container p-8 rounded-lg flex flex-col gap-6">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-[24px]">location_on</span>
+<h3 class="font-label-md text-label-md text-primary">OFFICE LOCATION</h3>
+</div>
+<div class="rounded overflow-hidden">
+
+    <iframe 
+  src="https://maps.google.com/maps?q=2.2496,32.8999&z=15&output=embed"
+  width="100%" 
+  height="250" 
+  style="border:0;">
+</iframe>
+
+</div>
+
+<p class="text-center text-muted mt-2">
+  <strong>Mbarak Plaza</strong>, Oyam Road,<br>
+  Lira City, Uganda
+</p>
+<!-- Social Links Card -->
+<div class="bg-surface-container p-8 rounded-lg flex flex-col gap-6 flex-grow">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-[24px]">connect_without_contact</span>
+<h3 class="font-label-md text-label-md text-primary">COMMUNICATION CHANNELS</h3>
+</div>
+<ul class="flex flex-col gap-4">
+<li class="">
+<a class="group flex justify-between items-center py-2 border-b border-outline-variant hover:border-primary transition-all" href="https://www.facebook.com/okengandrew">
+<span class="font-body-md text-body-md text-secondary group-hover:text-primary transition-colors">Facebook</span>
+<span class="material-symbols-outlined text-secondary group-hover:text-primary group-hover:translate-x-1 transition-all text-[20px]">arrow_outward</span>
+</a>
+</li>
+<li class="">
+<a class="group flex justify-between items-center py-2 border-b border-outline-variant hover:border-primary transition-all" href="https://github.com/andrewokeng14-sudo">
+<span class="font-body-md text-body-md text-secondary group-hover:text-primary transition-colors">GitHub</span>
+<span class="material-symbols-outlined text-secondary group-hover:text-primary group-hover:translate-x-1 transition-all text-[20px]">arrow_outward</span>
+</a>
+</li>
+<li class="">
+<a class="group flex justify-between items-center py-2 border-b border-outline-variant hover:border-primary transition-all" href="mailto:andrewoken14@gmail.com">
+<span class="font-body-md text-body-md text-secondary group-hover:text-primary transition-colors">andrewoken14@gmail.com</span>
+<span class="material-symbols-outlined text-secondary group-hover:text-primary group-hover:translate-x-1 transition-all text-[20px]">alternate_email</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto pt-6">
+<div class="p-4 bg-primary-container text-on-primary-container rounded border border-outline/20">
+<p class="font-label-sm text-label-sm uppercase tracking-tighter opacity-70 mb-1">Average Response Time</p>
+<p class="font-body-lg text-body-lg font-bold">~ 4.5 Hours</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter / Quick Link Section (Visual Balance) -->
+<section class="mt-section-gap mb-section-gap">
+<div class="relative overflow-hidden bg-primary p-12 md:p-20 rounded-xl flex flex-col items-center text-center">
+<div class="absolute top-0 right-0 w-64 h-64 bg-on-tertiary-container/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-on-secondary-container/10 rounded-full blur-3xl -ml-32 -mb-32"></div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-primary mb-6 max-w-xl">Join the System Repository.</h2>
+<p class="font-body-md text-body-md text-on-primary-container max-w-lg mb-10">
+                    Receive periodic updates on architectural insights, new project deployments, and technical retrospectives directly in your inbox.
+                </p>
+<div class="w-full max-w-md flex flex-col md:flex-row gap-4">
+<input class="flex-grow bg-white/10 border border-white/20 text-white placeholder:text-white/40 px-6 py-4 rounded-DEFAULT focus:outline-none focus:border-on-tertiary-container transition-all" placeholder="terminal@user.com" type="email">
+<button class="bg-on-tertiary-container text-white px-8 py-4 font-label-md text-label-md rounded-DEFAULT hover:opacity-90 active:scale-95 transition-all">
+                        Subscribe
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low border-t border-outline-variant" style="background-color: #5e5c5c;">
+<div class="max-w-container-max mx-auto px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="mb-12" style="background-color: darkgray;">
+<h1 class="font-display-lg text-headline-md align-center text-primary">Interest</h1>
+<p class="font-body-md text-body-md text-secondary">Building innovative solutions that bridge the gap</p>
+</div>
+<div class="mb-12" style="background-color: darkgray;" >
+    <h1 class="font-display-lg text-headline-md align-center text-primary">Address</h1>  
+     <address class="font-body-md text-body-md text-secondary">Am located in the heart of the Lira city,<br>Uganda.</address>
+</div>
+<div class="mb-12" style="background-color: darkgray;" >
+<h1 class="font-display-lg text-headline-md align-center text-primary">Contact</h1>
+<Ul>
+    <li class="font-body-md text-body-md text-secondary">Email: andrewokeng14@gmail.com</li>
+    <li class="font-body-md text-body-md text-secondary">Phone: +256 792 328 170</li>
+</Ul>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Transferring...';
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Transfer Complete';
+                btn.classList.replace('bg-primary', 'bg-green-600');
+                
+                setTimeout(() => {
+                    this.reset();
+                    btn.innerHTML = originalText;
+                    btn.classList.replace('bg-green-600', 'bg-primary');
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                }, 3000);
+            }, 1500);
+        });
+
+        // Add subtle parallax effect to the hero title
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroTitle = document.querySelector('h1');
+            if(heroTitle) {
+                heroTitle.style.transform = `translateY(${scrolled * 0.1}px)`;
+            }
+        });
+    </script>
+
+
+</body></html>

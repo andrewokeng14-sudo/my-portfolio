@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Login | LIRA SANCTUARY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e4e2e1",
+                    "tertiary-fixed": "#e5e2db",
+                    "on-tertiary-container": "#95938d",
+                    "secondary-fixed": "#ffdcbf",
+                    "surface-container-high": "#eae7e7",
+                    "inverse-primary": "#b4cdb8",
+                    "surface-variant": "#e4e2e1",
+                    "error-container": "#ffdad6",
+                    "primary": "#061b0e",
+                    "outline": "#737973",
+                    "surface": "#fcf9f8",
+                    "outline-variant": "#c3c8c1",
+                    "primary-container": "#1b3022",
+                    "surface-container": "#f0eded",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#663d0e",
+                    "on-background": "#1b1c1c",
+                    "surface-bright": "#fcf9f8",
+                    "primary-fixed": "#d0e9d4",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#4d6453",
+                    "secondary-fixed-dim": "#f7ba80",
+                    "primary-fixed-dim": "#b4cdb8",
+                    "tertiary-fixed-dim": "#c9c6c0",
+                    "on-secondary-container": "#784c1c",
+                    "inverse-on-surface": "#f3f0f0",
+                    "surface-dim": "#dcd9d9",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#2d1600",
+                    "secondary-container": "#fdc085",
+                    "tertiary": "#171814",
+                    "on-primary-fixed": "#0b2013",
+                    "on-surface": "#1b1c1c",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#434843",
+                    "background": "#fcf9f8",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-fixed": "#1c1c18",
+                    "on-primary-container": "#819986",
+                    "tertiary-container": "#2c2c28",
+                    "on-primary-fixed-variant": "#364c3c",
+                    "inverse-surface": "#303030",
+                    "secondary": "#825424",
+                    "on-tertiary-fixed-variant": "#474742",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "section-gap": "80px",
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "container-max": "1200px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Work Sans"],
+                    "headline-display": ["Libre Caslon Text"],
+                    "body-lg": ["Work Sans"],
+                    "label-sm": ["Work Sans"],
+                    "headline-lg-mobile": ["Libre Caslon Text"],
+                    "headline-lg": ["Libre Caslon Text"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ambient-shadow {
+            box-shadow: 0px 10px 30px rgba(6, 27, 14, 0.05);
+        }
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background-color: #fcf9f8;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Atmospheric Background Decoration -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden">
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-primary-fixed opacity-10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -left-24 w-96 h-96 bg-secondary-fixed opacity-5 rounded-full blur-3xl"></div>
+</div>
+<!-- Main Login Container -->
+<main class="w-full max-w-[440px] px-margin-mobile md:px-0 relative z-10">
+<!-- Logo & Brand -->
+<div class="container flex flex-col items-center mb-gutter">
+<img  src="andrew in the office.jpg" class="rounded" style="width: 140px; height: 120px;" />
+<h2 class="font-headline-lg text-headline-lg tracking-widest text-primary text-center">Hello, Welcome Back!</h2>
+</div>
+<!-- Login Card -->
+<div class="bg-surface-container-lowest border border-outline-variant p-gutter md:p-gutter rounded-xl ambient-shadow">
+<div class="mb-gutter">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-1">Admin Login</h1>
+<p class="font-body-md text-on-surface-variant">Secure access for Arboreal Sanctuary management.</p>
+</div>
+<form id="loginForm" class="space-y-gutter">
+
+<!-- Email Field -->
+<div class="flex flex-col space-y-1.5">
+<label>Email Address</label>
+<input id="email" type="email" placeholder="Enter your email"
+class="w-full pl-4 pr-4 py-3 border rounded-lg" required>
+</div>
+
+<!-- Password Field -->
+<div class="flex flex-col space-y-1.5">
+<label>Password</label>
+<input id="password" type="password" placeholder="Enter password"
+class="w-full pl-4 pr-4 py-3 border rounded-lg" required>
+</div>
+
+<!-- Error Message -->
+<p id="errorMsg" style="color:red; display:none;">Invalid login details</p>
+
+<!-- Submit Button -->
+<button type="submit"
+class="w-full bg-primary text-white py-3 rounded-lg">
+Log In
+</button>
+
+</form>
+<!-- Secondary Action -->
+<div class="mt-gutter pt-gutter border-t border-outline-variant text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">
+                    Internal System. Restricted access.
+                </p>
+</div>
+</div>
+<!-- System Footer -->
+<div class="mt-gutter text-center">
+<a class="font-label-sm text-label-sm text-outline hover:text-secondary transition-colors inline-flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[14px]">chevron_left</span>
+                Back to Site
+            </a>
+</div>
+</main>
+<!-- Footer Component from JSON Context -->
+<footer class="absolute bottom-0 w-full py-gutter flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-on-surface-variant bg-transparent">
+<div class="font-body-md text-body-md opacity-60">
+            © 2024 Lira Sanctuary Property Management. All Rights Reserved.
+        </div>
+<div class="flex gap-gutter mt-4 md:mt-0">
+<span class="font-label-sm text-label-sm uppercase tracking-tighter cursor-pointer hover:text-secondary transition-colors">Privacy Policy</span>
+<span class="font-label-sm text-label-sm uppercase tracking-tighter cursor-pointer hover:text-secondary transition-colors">Security Standards</span>
+<span class="font-label-sm text-label-sm uppercase tracking-tighter cursor-pointer hover:text-secondary transition-colors">Support</span>
+</div>
+</footer>
+<script>
+        // Micro-interaction for form focus states
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('.material-symbols-outlined').style.color = '#061b0e';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('.material-symbols-outlined').style.color = '#737973';
+            });
+        });
+
+        // Add redirect logic specifically to the sign in button if not using form onsubmit
+        document.getElementById('login-button').addEventListener('click', (e) => {
+            // Logic is already handled by form onsubmit for better accessibility
+            // but ensuring it works seamlessly if triggered programmatically.
+        });
+    </script>
+    <script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // YOUR LOGIN DETAILS
+    const correctEmail = "andrewokeng14@gmail.com";
+    const correctPassword = "24680andrew";
+
+    // USER INPUT
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if (email === correctEmail && password === correctPassword) {
+        // REDIRECT TO ANOTHER PAGE
+        window.location.href = "dashboard.html"; // Change this to your desired page
+    } else {
+        document.getElementById("errorMsg").style.display = "block";
+    }
+});
+</script>
+</body></html>

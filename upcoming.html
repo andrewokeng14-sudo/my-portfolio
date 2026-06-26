@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events Manager</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body { background:#fbf9f8; }
+</style>
+</head>
+
+<body class="p-6">
+
+<!-- HEADER -->
+<h1 class="text-3xl font-bold mb-6">Upcoming Events</h1>
+
+
+<!-- ADD BUTTON -->
+<button onclick="showLogin()" class="bg-black text-white px-6 py-2 rounded mb-6">
+Add Event
+</button>
+
+<!-- EVENT FORM -->
+<div id="eventForm" class="hidden mb-6">
+  <input id="title" placeholder="Event Title" class="border p-2 mr-2">
+  <input id="date" placeholder="Date" class="border p-2 mr-2">
+  <input id="platform" placeholder="Platform" class="border p-2 mr-2">
+  <button onclick="addEvent()" class="bg-green-600 text-white px-4 py-2">Save</button>
+</div>
+
+<!-- EVENT LIST -->
+<div id="eventList" class="space-y-4"></div>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="fixed inset-0 bg-black/50 hidden justify-center items-center">
+  <div class="bg-white p-6 rounded-lg w-80">
+    <h2 class="text-xl mb-4 font-bold">Admin Login</h2>
+    <input id="email" type="email" placeholder="Enter Gmail" class="w-full border p-2 mb-3">
+    <input id="password" type="password" placeholder="Password" class="w-full border p-2 mb-3">
+    <button onclick="login()" class="bg-black text-white px-4 py-2 w-full">Login</button>
+  </div>
+</div>
+
+
+<script>
+let isLoggedIn = false;
+
+// SHOW LOGIN OR FORM
+function showLogin() {
+  if (!isLoggedIn) {
+    document.getElementById("loginModal").classList.remove("hidden");
+  } else {
+    document.getElementById("eventForm").classList.toggle("hidden");
+  }
+}
+
+// LOGIN
+function login() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  if (email === "andrewokeng14@gmail.com" && password === "24680andrew") {
+    isLoggedIn = true;
+    alert("Login successful");
+    document.getElementById("loginModal").classList.add("hidden");
+    document.getElementById("eventForm").classList.remove("hidden");
+  } else {
+    alert("Wrong credentials");
+  }
+}
+
+// ADD EVENT
+function addEvent() {
+  const title = document.getElementById("title").value;
+  const date = document.getElementById("date").value;
+  const platform = document.getElementById("platform").value;
+
+  if (!title || !date || !platform) {
+    alert("Fill all fields");
+    return;
+  }
+
+  const eventHTML = `
+    <div class="border p-4 flex justify-between items-center bg-white shadow">
+      <div>
+        <h3 class="font-bold">${title}</h3>
+        <p>${date} • ${platform}</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="editEvent(this)" class="bg-blue-500 text-white px-3 py-1">Edit</button>
+        <button onclick="deleteEvent(this)" class="bg-red-500 text-white px-3 py-1">Delete</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("eventList").innerHTML += eventHTML;
+
+  // clear inputs
+  document.getElementById("title").value = "";
+  document.getElementById("date").value = "";
+  document.getElementById("platform").value = "";
+}
+
+// DELETE EVENT
+function deleteEvent(btn) {
+  if (confirm("Are you sure you want to delete this event?")) {
+    btn.parentElement.parentElement.remove();
+  }
+}
+
+// EDIT EVENT
+function editEvent(btn) {
+  if (!isLoggedIn) {
+    alert("Login required");
+    return;
+  }
+
+  const container = btn.parentElement.parentElement;
+  const title = container.querySelector("h3");
+  const details = container.querySelector("p");
+
+  const newTitle = prompt("Edit title:", title.innerText);
+  const newDetails = prompt("Edit details:", details.innerText);
+
+  if (newTitle) title.innerText = newTitle;
+  if (newDetails) details.innerText = newDetails;
+}
+</script>
+
+</body>
+</html>

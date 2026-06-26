@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#e5e2e1",
+                        "surface-container-highest": "#e4e2e2",
+                        "primary-container": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#8c1800",
+                        "surface": "#fbf9f8",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e9e8e7",
+                        "on-secondary-container": "#626361",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#3d0600",
+                        "on-tertiary-container": "#ec4a27",
+                        "on-primary-fixed": "#1c1b1b",
+                        "tertiary-fixed": "#ffdad3",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f5f3f3",
+                        "on-background": "#1b1c1c",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "tertiary": "#000000",
+                        "on-surface-variant": "#444748",
+                        "on-error": "#ffffff",
+                        "on-surface": "#1b1c1c",
+                        "on-primary-container": "#858383",
+                        "surface-container": "#efeded",
+                        "on-secondary-fixed-variant": "#464746",
+                        "on-secondary-fixed": "#1a1c1b",
+                        "outline": "#747878",
+                        "inverse-primary": "#c8c6c5",
+                        "primary": "#000000",
+                        "surface-tint": "#5f5e5e",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c4c7c7",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f2f0f0",
+                        "surface-bright": "#fbf9f8",
+                        "secondary": "#5e5e5d",
+                        "inverse-surface": "#303031",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#c7c6c5",
+                        "surface-dim": "#dbdad9",
+                        "on-primary-fixed-variant": "#474646",
+                        "tertiary-fixed-dim": "#ffb4a4",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#3d0600",
+                        "surface-variant": "#e4e2e2",
+                        "secondary-container": "#e0dfde",
+                        "background": "#fbf9f8",
+                        "secondary-fixed": "#e3e2e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "margin-mobile": "24px",
+                        "section-gap": "120px",
+                        "gutter": "32px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Libre Caslon Text"],
+                        "display-lg": ["Libre Caslon Text"],
+                        "headline-lg": ["Libre Caslon Text"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Libre Caslon Text"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-md": ["Libre Caslon Text"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                        "display-lg": ["80px", {"lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "400"}],
+                        "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["48px", {"lineHeight": "54px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fbf9f8;
+            color: #1b1c1c;
+            -webkit-font-smoothing: antialiased;
+        }
+        .skill-item {
+            border-bottom: 1px solid #e4e2e2;
+        }
+        .text-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .text-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md dark:bg-background/80 border-b border-outline-variant/30">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-6">
+    <navbrand class="font-display-lg text-headline-md tracking-tighter text-primary dark:text-on-background">Andrew</navbrand>
+<div class="hidden md:flex items-center gap-10">
+    <a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="service.html">Services</a>
+<a href="projects.html">Projects</a>
+<a href="contact.html">Contact</a>
+<a href="upcoming.html">Upcoming</a>
+</div>
+<a href="contact.html">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-lg font-label-md text-label-md uppercase tracking-widest hover:bg-tertiary transition-all duration-300">
+                Hire Me
+            </button>
+            </a>
+</div>
+</nav>
+<main class="pt-32">
+<!-- Hero Story Section -->
+<section class="max-w-container-max mx-auto px-margin-desktop mb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+<!-- Image Side -->
+<div class="md:col-span-5 relative">
+<div class="aspect-[4/5] bg-surface-container-high overflow-hidden shadow-[0px_4px_20px_rgba(0,0,0,0.04)] rounded">
+<img alt="Professional portrait" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 ease-in-out transform hover:scale-105" src="designer.png"/>
+</div>
+<div class="mt-8 space-y-2">
+<span class="font-label-md text-label-md uppercase tracking-widest text-on-tertiary-container">Software Engineer &amp; Microsoft Office Expert</span>
+<p class="font-body-md text-secondary">Based in Lira-Uganda, working globally.</p>
+</div>
+</div>
+<!-- Text Side -->
+<div class="md:col-span-7 md:pl-16 mt-12 md:mt-0">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-12 text-primary leading-none text-reveal">
+                        Code is the silent engine of your business.
+                    </h1>
+<div class="space-y-8 max-w-2xl text-reveal" style="transition-delay: 200ms;">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                            With over a decade of experience bridging the gap between complex engineering and operational efficiency, I specialize in building scalable software solutions and optimizing high-stakes business workflows with the Microsoft Office Suite.
+                        </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                            I believe that true digital transformation isn't just about the newest framework but it's about the invisible architecture that empowers teams to work smarter. From architecting robust web applications to engineering advanced Excel models that drive financial decisions, my approach is rooted in precision and performance.
+                        </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                            Whether I'm deploying a microservices architecture or distilling a complex data set into an automated Power BI dashboard, my goal is to eliminate manual friction. I partner with enterprise leaders and innovators who understand that technology is the cornerstone of sustainable growth.
+                        </p>
+<div class="pt-8 flex gap-12">
+<div>
+<span class="block font-headline-md text-primary">600+</span>
+<span class="font-label-sm uppercase tracking-widest text-secondary">Lines of Code</span>
+</div>
+<div>
+<span class="block font-headline-md text-primary">120+</span>
+<span class="font-label-sm uppercase tracking-widest text-secondary">Automated Workflows</span>
+</div>
+<div>
+<span class="block font-headline-md text-primary">250+</span>
+<span class="font-label-sm uppercase tracking-widest text-secondary">Excel Models</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Philosophy / Quote Section -->
+<section class="bg-primary-container py-section-gap text-on-primary">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center">
+<span class="material-symbols-outlined text-4xl text-on-tertiary-container mb-8" data-icon="terminal">terminal</span>
+<blockquote class="font-headline-lg text-headline-lg-mobile md:text-headline-lg max-w-4xl mx-auto italic opacity-90 leading-tight">
+                    "Simplicity is the soul of efficiency."
+                </blockquote>
+<cite class="block mt-8 font-label-md uppercase tracking-widest text-on-primary-container not-italic">What I Believe!</cite>
+</div>
+</section>
+<!-- Skills Bento Grid -->
+<section class="max-w-container-max mx-auto px-margin-desktop py-section-gap">
+<div class="mb-16">
+<span class="font-label-md text-label-md uppercase tracking-widest text-on-tertiary-container">Expertise</span>
+<h2 class="font-headline-lg text-headline-lg mt-4 text-primary">The Technical Stack</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Software Development Column -->
+<div class="space-y-12">
+<h3 class="font-label-md text-label-md uppercase tracking-widest border-b border-primary pb-4">Software Development</h3>
+<ul class="space-y-6">
+<li class="skill-item pb-4 flex justify-between items-center group">
+<span class="font-body-lg">Frontend (React/Vue)</span>
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary-container transition-colors" data-icon="web">web</span>
+</li>
+<li class="skill-item pb-4 flex justify-between items-center group">
+<span class="font-body-lg">Backend (Node/Python)</span>
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary-container transition-colors" data-icon="dns">dns</span>
+</li>
+<li class="skill-item pb-4 flex justify-between items-center group">
+<span class="font-body-lg">PostgreSQL &amp; MongoDB</span>
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary-container transition-colors" data-icon="database">database</span>
+</li>
+<li class="skill-item pb-4 flex justify-between items-center group">
+<span class="font-body-lg">Cloud Architecture</span>
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary-container transition-colors" data-icon="cloud">cloud</span>
+</li>
+</ul>
+</div>
+<!-- Microsoft 365 Column -->
+<div class="space-y-12">
+<h3 class="font-label-md text-label-md uppercase tracking-widest border-b border-primary pb-4">Microsoft 365 Stack</h3>
+<ul class="space-y-6">
+<li class="skill-item pb-4 flex justify-between items-center group">
+<span class="font-body-lg">Advanced Excel / VBA</span>
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary-container transition-colors" data-icon="table_chart">table_chart</span>
+</li>
+<li class="skill-item pb-4 flex justify-between items-center group">
+<span class="font-body-lg">Power BI &amp; Analytics</span>
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary-container transition-colors" data-icon="analytics">analytics</span>
+</li>
+<li class="skill-item pb-4 flex justify-between items-center group">
+<span class="font-body-lg">Power Automate / Apps</span>
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary-container transition-colors" data-icon="hub">hub</span>
+</li>
+<li class="skill-item pb-4 flex justify-between items-center group">
+<span class="font-body-lg">SharePoint Architecture</span>
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary-container transition-colors" data-icon="folder_shared">folder_shared</span>
+</li>
+</ul>
+</div>
+<!-- Engineering Column -->
+<div class="space-y-12">
+<h3 class="font-label-md text-label-md uppercase tracking-widest border-b border-primary pb-4">Engineering Systems</h3>
+<ul class="space-y-6">
+<li class="skill-item pb-4 flex justify-between items-center group">
+<span class="font-body-lg">API Design &amp; Integration</span>
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary-container transition-colors" data-icon="api">api</span>
+</li>
+<li class="skill-item pb-4 flex justify-between items-center group">
+<span class="font-body-lg">CI/CD &amp; DevOps</span>
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary-container transition-colors" data-icon="sync_alt">sync_alt</span>
+</li>
+<li class="skill-item pb-4 flex justify-between items-center group">
+<span class="font-body-lg">Microservices</span>
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary-container transition-colors" data-icon="grid_view">grid_view</span>
+</li>
+<li class="skill-item pb-4 flex justify-between items-center group">
+<span class="font-body-lg">Test Driven Development</span>
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary-container transition-colors" data-icon="fact_check">fact_check</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Process Section -->
+<section class="max-w-container-max mx-auto px-margin-desktop py-section-gap border-t border-outline-variant/30">
+<div class="flex flex-col md:flex-row justify-between items-start gap-16">
+<div class="md:w-1/3">
+<h2 class="font-headline-md text-primary">The Process</h2>
+<p class="mt-4 text-on-surface-variant max-w-xs">A disciplined approach to engineering, from requirements gathering to robust deployment.</p>
+</div>
+<div class="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-12">
+<div class="space-y-4">
+<span class="font-display-lg text-surface-container-high text-6xl">01</span>
+<h4 class="font-label-md uppercase tracking-widest text-primary">Discovery</h4>
+<p class="text-body-md text-on-surface-variant">Mapping the existing ecosystem and identifying performance bottlenecks.</p>
+</div>
+<div class="space-y-4">
+<span class="font-display-lg text-surface-container-high text-6xl">02</span>
+<h4 class="font-label-md uppercase tracking-widest text-primary">Architecture</h4>
+<p class="text-body-md text-on-surface-variant">Designing the schemas and logic flows that ensure long-term stability.</p>
+</div>
+<div class="space-y-4">
+<span class="font-display-lg text-surface-container-high text-6xl">03</span>
+<h4 class="font-label-md uppercase tracking-widest text-primary">Development</h4>
+<p class="text-body-md text-on-surface-variant">Building with clean, documented code and modular structures.</p>
+</div>
+<div class="space-y-4">
+<span class="font-display-lg text-surface-container-high text-6xl">04</span>
+<h4 class="font-label-md uppercase tracking-widest text-primary">Deployment</h4>
+<p class="text-body-md text-on-surface-variant">Deploying with rigorous testing and user training for seamless adoption.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-desktop bg-surface-container p-16 md:p-32 text-center rounded">
+<h2 class="font-display-lg text-display-lg-mobile md:text-headline-lg mb-8">Are you ready get you solutions?</h2>
+<a class="inline-flex items-center gap-4 border-b-2 border-primary pb-2 font-label-md text-label-md uppercase tracking-widest hover:text-tertiary-container hover:border-tertiary-container transition-all" href="contact.html">
+                    Get in touch 
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low border-t border-outline-variant" style="background-color: #5e5c5c;">
+<div class="max-w-container-max mx-auto px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="mb-12" style="background-color: darkgray;">
+<h1 class="font-display-lg text-headline-md align-center text-primary">Interest</h1>
+<p class="font-body-md text-body-md text-secondary">Building innovative solutions that bridge the gap</p>
+</div>
+<div class="mb-12" style="background-color: darkgray;" >
+    <h1 class="font-display-lg text-headline-md align-center text-primary">Address</h1>  
+     <address class="font-body-md text-body-md text-secondary">Am located in the heart of the Lira city,<br>Uganda.</address>
+</div>
+<div class="mb-12" style="background-color: darkgray;" >
+<h1 class="font-display-lg text-headline-md align-center text-primary">Contact</h1>
+<Ul>
+    <li class="font-body-md text-body-md text-secondary">Email: andrewokeng14@gmail.com</li>
+    <li class="font-body-md text-body-md text-secondary">Phone: +256 792 328 170</li>
+</Ul>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Intersection Observer for scroll reveals
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.text-reveal').forEach(el => observer.observe(el));
+
+        // Micro-interaction for primary button
+        const hireBtn = document.querySelector('button');
+        hireBtn.addEventListener('mousedown', () => {
+            hireBtn.style.transform = 'scale(0.95)';
+        });
+        hireBtn.addEventListener('mouseup', () => {
+            hireBtn.style.transform = 'scale(1)';
+        });
+    </script>
+</body></html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>STUDIO | Software Engineering &amp; Office Solutions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Hanken+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#e5e2e1",
+                    "surface-container-highest": "#e4e2e2",
+                    "primary-container": "#1c1b1b",
+                    "on-tertiary-fixed-variant": "#8c1800",
+                    "surface": "#fbf9f8",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#e9e8e7",
+                    "on-secondary-container": "#626361",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#3d0600",
+                    "on-tertiary-container": "#ec4a27",
+                    "on-primary-fixed": "#1c1b1b",
+                    "tertiary-fixed": "#ffdad3",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f5f3f3",
+                    "on-background": "#1b1c1c",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "tertiary": "#000000",
+                    "on-surface-variant": "#444748",
+                    "on-error": "#ffffff",
+                    "on-surface": "#1b1c1c",
+                    "on-primary-container": "#858383",
+                    "surface-container": "#efeded",
+                    "on-secondary-fixed-variant": "#464746",
+                    "on-secondary-fixed": "#1a1c1b",
+                    "outline": "#747878",
+                    "inverse-primary": "#c8c6c5",
+                    "primary": "#000000",
+                    "surface-tint": "#5f5e5e",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#c4c7c7",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f2f0f0",
+                    "surface-bright": "#fbf9f8",
+                    "secondary": "#5e5e5d",
+                    "inverse-surface": "#303031",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#c7c6c5",
+                    "surface-dim": "#dbdad9",
+                    "on-primary-fixed-variant": "#474646",
+                    "tertiary-fixed-dim": "#ffb4a4",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#3d0600",
+                    "surface-variant": "#e4e2e2",
+                    "secondary-container": "#e0dfde",
+                    "background": "#fbf9f8",
+                    "secondary-fixed": "#e3e2e0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "unit": "8px",
+                    "margin-mobile": "24px",
+                    "section-gap": "120px",
+                    "gutter": "32px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Libre Caslon Text"],
+                    "display-lg": ["Libre Caslon Text"],
+                    "headline-lg": ["Libre Caslon Text"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Libre Caslon Text"],
+                    "body-md": ["Hanken Grotesk"],
+                    "label-md": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "headline-md": ["Libre Caslon Text"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                    "display-lg": ["80px", {"lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "400"}],
+                    "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["48px", {"lineHeight": "54px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid black;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+            mix-blend-mode: difference;
+            border-color: white;
+        }
+        .grid-bg {
+            background-image: radial-gradient(circle, #000 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.03;
+        }
+        .code-float {
+            font-family: monospace;
+            opacity: 0.05;
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+        }
+        div mb-12 md:mb-0{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-tertiary-fixed selection:text-on-tertiary-fixed relative overflow-x-hidden">
+<div class="grid-bg absolute inset-0 -z-10"></div>
+<div class="custom-cursor hidden md:block" id="cursor"></div>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-darklight/80 backdrop-blur-md border-b border-gray-200 shadow-sm">
+  <nav class="flex justify-between items-center max-w-7xl mx-auto px-6 py-4 backgroundd-dark">
+
+    <!-- LOGO -->
+    <a class="text-2xl font-bold tracking-tight text-black" href="#">
+      ANDREW
+    </a>
+
+    <!-- DESKTOP MENU -->
+    <div class="hidden md:flex items-center space-x-10 font-medium text-gray-700">
+      <a href="index.html" class="hover:text-black transition font-bold">Home</a>
+      <a href="about.html" class="hover:text-black transition font-bold">About</a>
+      <a href="service.html" class="hover:text-black transition font-bold">Services</a>
+      <a href="projects.html" class="hover:text-black transition font-bold">Projects</a>
+      <a href="contact.html" class="hover:text-black transition font-bold">Contact</a>
+      <a href="upcoming.html" class="hover:text-black transition font-bold">Upcoming</a>
+    </div>
+    <a href="admin.html">
+    <div class="flex items-center space-x-4">
+    
+        <button class="material-symbols-outlined text-primary hover:bg-surface-variant/50 transition-colors p-2 rounded-full active:scale-95 transition-transform">account_circle</button>
+    </a>
+
+    <!-- BUTTON -->
+    <button class="hidden md:block px-6 py-2 bg-black text-white rounded hover:bg-gray-800 transition">
+      <a href="contact.html">Hire Me</a>
+    </button>
+  </nav>
+</header>
+<main class="pt-32">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-12 items-center gap-gutter">
+<div class="md:col-span-7 reveal-on-scroll">
+<span class="font-label-md text-label-md uppercase tracking-widest text-on-tertiary-fixed-variant mb-6 block">Software Engineer &amp; Microsoft Office Expert</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-8 leading-tight">
+                    Architecting <br/><span class="italic font-light">scalable</span> systems &amp; <br/>Office automations.
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-12">
+                    I bridge the gap between complex full-stack development and enterprise-grade Microsoft Office solutions, delivering high-impact automation for the modern workspace.
+                </p>
+<!-- Live System Stats Widget -->
+<div class="mb-12 p-6 bg-surface-container-low border border-outline-variant/30 rounded-lg max-w-lg">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-sm text-label-sm uppercase tracking-tighter opacity-60">System Status: Active</span>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="font-label-sm text-label-sm">Live</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 border-t border-outline-variant/20 pt-4">
+<div>
+<div class="text-headline-md font-display-lg text-primary">2.4k</div>
+<div class="text-label-sm text-on-surface-variant uppercase">Commits</div>
+</div>
+<div>
+<div class="text-headline-md font-display-lg text-primary">99.9%</div>
+<div class="text-label-sm text-on-surface-variant uppercase">Uptime</div>
+</div>
+<div>
+<div class="text-headline-md font-display-lg text-primary">15+</div>
+<div class="text-label-sm text-on-surface-variant uppercase">Add-ins</div>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-6">
+<a class="inline-flex items-center font-label-md text-label-md uppercase tracking-widest border-b-2 border-primary pb-1 group" href="#work">
+                        View Technical Work
+                        <span class="material-symbols-outlined ml-2 transition-transform duration-300 group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="md:col-span-5 relative reveal-on-scroll" style="transition-delay: 200ms;">
+<div class="aspect-[4/5] bg-surface-container-high overflow-hidden rounded-lg">
+<img alt="Professional portrait of a software engineer" class="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-1000" src="smart.png"/>
+</div>
+<!-- Decorative element -->
+<div class="absolute -bottom-8 -left-8 w-32 h-32 bg-tertiary-fixed -z-10 rounded-full opacity-50 blur-2xl"></div>
+</div>
+</div>
+</section>
+<!-- Selected Works Section -->
+<section class="bg-surface-container-lowest py-section-gap border-y border-outline-variant/30" id="work">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex justify-between items-end mb-16 reveal-on-scroll">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-4">Completed Solutions</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">A showcase of full-stack applications and advanced Office integrations designed for efficiency.</p>
+</div>
+<div class="hidden md:block">
+<span class="font-label-md text-label-md uppercase tracking-widest text-secondary">Tech Stack — 2026</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter gap-y-24">
+<!-- Project 1 -->
+<div class="project-card group reveal-on-scroll">
+<div class="relative overflow-hidden mb-8 aspect-video bg-surface-container rounded-lg">
+<img alt="Dashboard UI" class="project-image w-full h-full object-cover transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgl8TW3oJSghRLhA2g193skYuuYM8el3zd1FcKjivthDhZoHvcPBBTwWsDMOBqzzmJbNIhtex3I73v5fFLlr40ok9HBpHiMqh6Q4ErSFKkGlQpSsXbOWoWGzx4rHN3M4gCOZDXdS368YbDgs0mbxLqEd_8q2wDqdI3_p7ewtSYTZH4rZvSLZ2UHuSJIVkCP_gfWkyzdnWA-w5-v7uHNRL-rLnDQziuFupNTMqXFK0ZL359cKM_vuXuJQfvph1uKmCgHvIUMxvRjos"/>
+<div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-500"></div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex gap-2">
+<span class="bg-surface-container-high px-3 py-1 rounded-[4px] font-label-sm text-label-sm text-on-surface-variant">Record Management System</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-[4px] font-label-sm text-label-sm text-on-surface-variant">Full Stack</span>
+</div>
+<h3 class="font-headline-md text-headline-md mt-2">Enterprise Analytics Portal</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Built a high-performance data visualization platform processing millions of records in real-time.</p>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="project-card group reveal-on-scroll" style="transition-delay: 150ms;">
+<div class="relative overflow-hidden mb-8 aspect-video bg-surface-container rounded-lg">
+<img alt="Excel VBA Macro Dashboard" class="project-image w-full h-full object-cover transition-transform duration-700" src="OIP.webp"/>
+<div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-500"></div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex gap-2">
+<span class="bg-surface-container-high px-3 py-1 rounded-[4px] font-label-sm text-label-sm text-on-surface-variant">Noval</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-[4px] font-label-sm text-label-sm text-on-surface-variant">Automation</span>
+</div>
+<h3 class="font-headline-md text-headline-md mt-2">Financial Modeling Suite</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Automated month-end reporting cycles for a Fortune 500 company, reducing manual labor by 85%.</p>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="project-card group reveal-on-scroll">
+<div class="relative overflow-hidden mb-8 aspect-video bg-surface-container rounded-lg">
+<img alt="Python Scripting" class="project-image w-full h-full object-cover transition-transform duration-700" src="apps.jpg"/>
+<div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-500"></div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex gap-2">
+<span class="bg-surface-container-high px-3 py-1 rounded-[4px] font-label-sm text-label-sm text-on-surface-variant">Application</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-[4px] font-label-sm text-label-sm text-on-surface-variant">Backend</span>
+</div>
+<h3 class="font-headline-md text-headline-md mt-2">Mobile App Development</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Developed a cross-platform mobile application using React Native, improving user engagement by 40%.</p>
+</div>
+</div>
+<!-- Project 4 -->
+<div class="project-card group reveal-on-scroll" style="transition-delay: 150ms;">
+<div class="relative overflow-hidden mb-8 aspect-video bg-surface-container rounded-lg">
+<img alt="SharePoint Custom Add-in" class="project-image w-full h-full object-cover align-center transition-transform duration-700" src="web.jpg"/>
+<div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-500"></div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex gap-2">
+<span class="bg-surface-container-high px-3 py-1 rounded-[4px] font-label-sm text-label-sm text-on-surface-variant">Website</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-[4px] font-label-sm text-label-sm text-on-surface-variant">Custom Add-ins</span>
+</div>
+<h3 class="font-headline-md text-headline-md mt-2">Website Development</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Designed and developed a responsive website using modern web technologies, enhancing user experience and accessibility.</p>
+</div>
+</div>
+</div>
+<div class="mt-24 text-center reveal-on-scroll">
+<button class="px-12 py-4 border border-primary font-label-md text-label-md uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all duration-300 rounded-[4px]">
+                    Get Your Now
+                </button>
+</div>
+</div>
+</section>
+<!-- Toolkit / Expertise section -->
+<section class="py-section-gap overflow-hidden bg-surface-dim/30">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-12 reveal-on-scroll">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-center">Toolkit</h2>
+</div>
+<div class="whitespace-nowrap flex animate-marquee border-y border-outline-variant/30 py-12 bg-surface">
+<div class="flex items-center space-x-12 px-6">
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">Java Strip</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="terminal">terminal</span>
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">Node.js</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="database">database</span>
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">Python</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="code">code</span>
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">SQL</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="settings_ethernet">settings_ethernet</span>
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">Excel VBA/Macros</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="table_view">table_view</span>
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">Power BI</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="bar_chart">bar_chart</span>
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">SharePoint</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="hub">hub</span>
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">Office Add-ins</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="extension">extension</span>
+</div>
+<div class="flex items-center space-x-12 px-6">
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">React</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="terminal">terminal</span>
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">Node.js</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="database">database</span>
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">Python</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="code">code</span>
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">SQL</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="settings_ethernet">settings_ethernet</span>
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">Excel VBA/Macros</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="table_view">table_view</span>
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">Power BI</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="bar_chart">bar_chart</span>
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">SharePoint</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="hub">hub</span>
+<span class="font-display-lg text-headline-lg uppercase tracking-tighter italic">Office Add-ins</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="extension">extension</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low border-t border-outline-variant" style="background-color: #5e5c5c;">
+<div class="max-w-container-max mx-auto px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="mb-12" style="background-color: darkgray;">
+<h1 class="font-display-lg text-headline-md align-center text-primary">Interest</h1>
+<p class="font-body-md text-body-md text-secondary">Building innovative solutions that bridge the gap</p>
+</div>
+<div class="mb-12" style="background-color: darkgray;" >
+    <h1 class="font-display-lg text-headline-md align-center text-primary">Address</h1>  
+     <address class="font-body-md text-body-md text-secondary">Am located in the heart of the Lira city,<br>Uganda.</address>
+</div>
+<div class="mb-12" style="background-color: darkgray;" >
+<h1 class="font-display-lg text-headline-md align-center text-primary">Contact</h1>
+<Ul>
+    <li class="font-body-md text-body-md text-secondary">Email: andrewokeng14@gmail.com</li>
+    <li class="font-body-md text-body-md text-secondary">Phone: +256 792 328 170</li>
+</Ul>
+</div>
+</div>
+</footer>
+<style>
+    @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+        display: flex;
+        width: 200%;
+        animation: marquee 40s linear infinite;
+    }
+</style>
+<script>
+    // Reveal on scroll logic
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+    // Custom cursor logic
+    const cursor = document.getElementById('cursor');
+    let cursorX = 0;
+    let cursorY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        cursorX = e.clientX;
+        cursorY = e.clientY;
+    });
+
+    function animateCursor() {
+        currentX += (cursorX - currentX) * 0.15;
+        currentY += (cursorY - currentY) * 0.15;
+        cursor.style.left = `${currentX - 10}px`;
+        cursor.style.top = `${currentY - 10}px`;
+        requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Cursor interactions
+    const interactiveElements = document.querySelectorAll('a, button, .project-card');
+    interactiveElements.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            cursor.style.transform = 'scale(2.5)';
+            cursor.style.backgroundColor = 'rgba(0,0,0,0.05)';
+        });
+        el.addEventListener('mouseleave', () => {
+            cursor.style.transform = 'scale(1)';
+            cursor.style.backgroundColor = 'transparent';
+        });
+    });
+</script>
+</body></html>
